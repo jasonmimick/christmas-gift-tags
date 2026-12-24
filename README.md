@@ -1,6 +1,6 @@
 # Christmas gift tags
 
-Printable Christmas gift tags in three looks. Each PDF is one US Letter page of 20 tags (1.9 x 2 inches each), drawn as line art in muted tones with no photos, so they print quickly on a home printer.
+Printable Christmas gift tags in three looks. Each PDF is one US Letter page of 20 tags (1.8 x 1.9 inches each, with a 0.2 inch gap between tags for cutting), drawn as line art in muted tones with no photos, so they print quickly on a home printer.
 
 | Look | File |
 |---|---|
