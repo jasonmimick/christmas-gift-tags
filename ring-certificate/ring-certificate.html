@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ring gift certificate</title>
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  svg#page { width: 8.5in; height: 11in; display: block; }
+  .chancery { font-family: "Apple Chancery", "Hoefler Text", Georgia, serif; }
+  .hoefler { font-family: "Hoefler Text", Baskerville, Georgia, serif; }
+</style>
+</head>
+<body>
+<svg id="page" viewBox="0 0 850 1100" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Drawn certificate: 1600s Mediterranean look (painted-tile border, chancery lettering, olive and oranges).
+// Vector only, light fills on white, so it prints quickly.
+var P = { line: '#6a5f55', ink: '#51483f', soft: '#d3cabb', pale: '#f4eee0', a: '#a0a37f', a2: '#cfd0b4', b: '#c2907c', b2: '#e4c9bc',
+          c: '#8493b3', c2: '#c6cfe0', cd: '#5f6f93', d: '#cfb170', d2: '#eadcb2', gem: '#f3f6fa' };
+var S = 'stroke="' + P.line + '" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"';
+var CX = 425, CY = 600;
+function star4(x, y, rx, ry, fill, k) {
+  k = k || 0.16;
+  return '<polygon points="' + [x, y - ry, x + rx * k, y - ry * k, x + rx, y, x + rx * k, y + ry * k, x, y + ry, x - rx * k, y + ry * k, x - rx, y, x - rx * k, y - ry * k].join(',') + '" fill="' + fill + '" ' + S + '/>';
+}
+function pt(r, deg, cx, cy) { var a = deg * Math.PI / 180; return [(cx === undefined ? CX : cx) + r * Math.cos(a), (cy === undefined ? CY : cy) + r * Math.sin(a)]; }
+function f(n) { return n.toFixed(1); }
+var o = '';
+
+// ----- tile border -----
+o += '<defs><symbol id="tile" viewBox="0 0 44 44" preserveAspectRatio="none">' +
+  '<rect width="44" height="44" fill="' + P.pale + '"/>' +
+  '<circle cx="0" cy="0" r="15" fill="' + P.c2 + '" stroke="' + P.c + '" stroke-width="1"/><circle cx="44" cy="0" r="15" fill="' + P.c2 + '" stroke="' + P.c + '" stroke-width="1"/>' +
+  '<circle cx="0" cy="44" r="15" fill="' + P.c2 + '" stroke="' + P.c + '" stroke-width="1"/><circle cx="44" cy="44" r="15" fill="' + P.c2 + '" stroke="' + P.c + '" stroke-width="1"/>' +
+  '<circle cx="0" cy="0" r="7" fill="' + P.pale + '" stroke="' + P.c + '" stroke-width="0.8"/><circle cx="44" cy="0" r="7" fill="' + P.pale + '" stroke="' + P.c + '" stroke-width="0.8"/>' +
+  '<circle cx="0" cy="44" r="7" fill="' + P.pale + '" stroke="' + P.c + '" stroke-width="0.8"/><circle cx="44" cy="44" r="7" fill="' + P.pale + '" stroke="' + P.c + '" stroke-width="0.8"/>' +
+  '<rect x="14" y="14" width="16" height="16" fill="' + P.d2 + '" stroke="' + P.d + '" stroke-width="1"/>' +
+  '<rect x="14" y="14" width="16" height="16" transform="rotate(45 22 22)" fill="' + P.d2 + '" stroke="' + P.d + '" stroke-width="1"/>' +
+  '<circle cx="22" cy="22" r="4.2" fill="' + P.b + '" stroke="' + P.line + '" stroke-width="0.7"/>' +
+  '<circle cx="22" cy="0" r="3.4" fill="' + P.b2 + '"/><circle cx="22" cy="44" r="3.4" fill="' + P.b2 + '"/><circle cx="0" cy="22" r="3.4" fill="' + P.b2 + '"/><circle cx="44" cy="22" r="3.4" fill="' + P.b2 + '"/>' +
+  '<rect width="44" height="44" fill="none" stroke="' + P.soft + '" stroke-width="0.8"/>' +
+  '</symbol></defs>';
+var X0 = 28, Y0 = 28, NX = 18, NY = 24, TW = (850 - 2 * X0) / NX, TH = (1100 - 2 * Y0) / NY, i, j;
+for (i = 0; i < NX; i++) for (j = 0; j < NY; j++) {
+  if (i > 0 && i < NX - 1 && j > 0 && j < NY - 1) continue;
+  o += '<use href="#tile" x="' + f(X0 + i * TW) + '" y="' + f(Y0 + j * TH) + '" width="' + f(TW) + '" height="' + f(TH) + '"/>';
+}
+o += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (850 - 2 * X0) + '" height="' + (1100 - 2 * Y0) + '" fill="none" stroke="' + P.line + '" stroke-width="1.2"/>';
+o += '<rect x="' + f(X0 + TW) + '" y="' + f(Y0 + TH) + '" width="' + f(850 - 2 * X0 - 2 * TW) + '" height="' + f(1100 - 2 * Y0 - 2 * TH) + '" fill="none" stroke="' + P.line + '" stroke-width="1.2"/>';
+var IX = 84, IY = 83, IW = 850 - 2 * IX, IH = 1100 - 2 * IY;
+o += '<rect x="' + IX + '" y="' + IY + '" width="' + IW + '" height="' + IH + '" fill="none" stroke="' + P.d + '" stroke-width="1"/>';
+[[IX, IY, 0], [IX + IW, IY, 90], [IX + IW, IY + IH, 180], [IX, IY + IH, 270]].forEach(function (c) {
+  o += '<g transform="translate(' + c[0] + ',' + c[1] + ') rotate(' + c[2] + ')"><path d="M0,34 A34,34 0 0,0 34,0" fill="none" stroke="' + P.d + '" stroke-width="1"/>' +
+       '<path d="M0,24 A24,24 0 0,0 24,0" fill="none" stroke="' + P.d + '" stroke-width="1"/><circle cx="11" cy="11" r="3" fill="' + P.b + '" stroke="' + P.line + '" stroke-width="0.7"/></g>';
+});
+
+// ----- scene: Mediterranean hill town, the road to Bethlehem, shepherd, kings, ship -----
+var s1 = 'stroke="' + P.line + '" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"';
+P.e = '#b5a48c'; P.e2 = '#e2d8c6';
+function person(x, y, h, fill) {
+  return '<path d="M' + f(x - 0.2 * h) + ',' + y + ' Q' + f(x - 0.2 * h) + ',' + f(y - 0.58 * h) + ' ' + x + ',' + f(y - 0.74 * h) + ' Q' + f(x + 0.2 * h) + ',' + f(y - 0.58 * h) + ' ' + f(x + 0.2 * h) + ',' + y + 'Z" fill="' + fill + '" ' + s1 + '/>' +
+    '<circle cx="' + x + '" cy="' + f(y - 0.84 * h) + '" r="' + f(0.105 * h) + '" fill="' + P.pale + '" ' + s1 + '/>' +
+    '<path d="M' + f(x - 0.105 * h) + ',' + f(y - 0.84 * h) + ' A' + f(0.105 * h) + ',' + f(0.105 * h) + ' 0 0,1 ' + f(x + 0.105 * h) + ',' + f(y - 0.84 * h) + 'Z" fill="' + fill + '" ' + s1 + '/>';
+}
+function donkey(x, y, dir, k) {
+  var L = 'stroke="' + P.line + '" stroke-width="2" stroke-linecap="round"';
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + (dir * k) + ',' + k + ')">' +
+    '<line x1="-13" y1="-12" x2="-14" y2="0" ' + L + '/><line x1="-8" y1="-12" x2="-7" y2="0" ' + L + '/><line x1="9" y1="-12" x2="8" y2="0" ' + L + '/><line x1="14" y1="-12" x2="15" y2="0" ' + L + '/>' +
+    '<path d="M-19,-21 Q-26,-14 -23,-6" fill="none" ' + s1 + '/>' +
+    '<polygon points="24,-42 22,-53 27,-44" fill="' + P.e + '" ' + s1 + '/><polygon points="27,-43 29,-54 32,-42" fill="' + P.e + '" ' + s1 + '/>' +
+    '<path d="M12,-27 L24,-43 L37,-38 L35,-32 L25,-31 L18,-15 Z" fill="' + P.e + '" ' + s1 + '/>' +
+    '<ellipse cx="0" cy="-20" rx="20" ry="10" fill="' + P.e + '" ' + s1 + '/>' +
+    '<circle cx="31" cy="-38" r="0.9" fill="' + P.line + '"/>' +
+    '<circle cx="-1" cy="-61" r="9.5" fill="' + P.d2 + '" stroke="' + P.d + '" stroke-width="1"/>' +
+    '<path d="M-11,-18 Q-12,-48 -1,-55 Q10,-48 9,-18 Q-1,-13 -11,-18Z" fill="' + P.c + '" ' + s1 + '/>' +
+    '<circle cx="-1" cy="-61" r="5.5" fill="' + P.pale + '" ' + s1 + '/>' +
+    '<path d="M-6.5,-61 A5.5,5.5 0 0,1 4.5,-61Z" fill="' + P.c + '" ' + s1 + '/></g>';
+}
+function sheep(x, y, dir, k) {
+  var L = 'stroke="' + P.line + '" stroke-width="1.6" stroke-linecap="round"';
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + (dir * k) + ',' + k + ')">' +
+    '<line x1="-6" y1="-5" x2="-6" y2="0" ' + L + '/><line x1="5" y1="-5" x2="5" y2="0" ' + L + '/>' +
+    '<ellipse cx="0" cy="-10" rx="11" ry="7" fill="' + P.pale + '" ' + s1 + '/><ellipse cx="12" cy="-13" rx="4.2" ry="3.4" fill="' + P.e + '" ' + s1 + '/></g>';
+}
+function camel(x, y, fill) {
+  var L = 'stroke="' + P.line + '" stroke-width="1.6" stroke-linecap="round"';
+  return '<g transform="translate(' + x + ',' + y + ') scale(-1,1)">' +
+    '<line x1="-11" y1="-14" x2="-12" y2="0" ' + L + '/><line x1="-6" y1="-14" x2="-5" y2="0" ' + L + '/><line x1="7" y1="-14" x2="6" y2="0" ' + L + '/><line x1="12" y1="-14" x2="13" y2="0" ' + L + '/>' +
+    '<circle cx="-1" cy="-27" r="7.5" fill="' + P.d2 + '" ' + s1 + '/>' +
+    '<path d="M12,-23 Q20,-26 20,-40 L26,-45 L32,-42 L31,-38 L25,-38 Q25,-24 16,-15 Z" fill="' + P.d2 + '" ' + s1 + '/>' +
+    '<ellipse cx="0" cy="-20" rx="16" ry="8" fill="' + P.d2 + '" ' + s1 + '/>' +
+    person(-1, -27, 26, fill) +
+    '<polygon points="-5,-51.5 -5,-57 -3,-54 -1,-58 1,-54 3,-57 3,-51.5" fill="' + P.d + '" ' + s1 + '/></g>';
+}
+var STY = 178;
+o += '<rect x="100" y="100" width="650" height="295" fill="#eef1f6"/>';
+[[150, 130], [232, 168], [300, 122], [545, 126], [622, 172], [700, 136], [668, 214], [178, 204], [352, 190], [500, 196]].forEach(function (q) { o += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="1.6" fill="' + P.d + '"/>'; });
+for (i = 0; i < 24; i++) {
+  var a1 = pt(i % 2 ? 30 : 34, i * 15, CX, STY), a2 = pt(i % 2 ? 50 : 70, i * 15, CX, STY);
+  o += '<line x1="' + f(a1[0]) + '" y1="' + f(a1[1]) + '" x2="' + f(a2[0]) + '" y2="' + f(a2[1]) + '" stroke="' + P.d + '" stroke-width="1" stroke-linecap="round"/>';
+}
+o += '<g transform="rotate(45 ' + CX + ' ' + STY + ')">' + star4(CX, STY, 22, 22, P.c2, 0.22) + '</g>' + star4(CX, STY, 30, 44, P.d, 0.18) +
+     '<polygon points="' + [CX, STY - 44, CX + 5.4, STY - 8, CX + 30, STY, CX + 5.4, STY + 8, CX, STY + 44].join(',') + '" fill="' + P.d2 + '" ' + S + '/>';
+o += '<clipPath id="scene"><rect x="100" y="100" width="650" height="295"/></clipPath><g clip-path="url(#scene)">';
+// far mountains and sea
+o += '<path d="M100,262 Q180,212 260,250 Q340,204 430,246 Q520,210 610,250 Q690,224 750,256 L750,395 L100,395Z" fill="' + P.c2 + '" ' + s1 + '/>';
+o += '<rect x="90" y="268" width="670" height="60" fill="#dfe6f0" ' + s1 + '/>';
+o += '<path d="M440,278 q6,-4 12,0 M520,274 q6,-4 12,0 M560,286 q6,-4 12,0 M455,296 q6,-4 12,0 M610,278 q6,-4 12,0 M690,284 q6,-4 12,0" fill="none" stroke="' + P.c + '" stroke-width="1" stroke-linecap="round"/>';
+// ship
+o += '<line x1="486" y1="282" x2="486" y2="248" ' + s1 + '/><line x1="500" y1="282" x2="500" y2="256" ' + s1 + '/>' +
+     '<path d="M476,252 Q486,258 496,252 L495,268 Q486,273 477,268Z" fill="' + P.pale + '" ' + s1 + '/>' +
+     '<path d="M494,259 Q500,263 507,259 L506,271 Q500,275 495,271Z" fill="' + P.pale + '" ' + s1 + '/>' +
+     '<polygon points="486,248 494,245 486,242" fill="' + P.b + '" ' + s1 + '/>' +
+     '<path d="M468,276 L468,282 L512,282 L506,292 L474,292 Z" fill="' + P.e + '" ' + s1 + '/>';
+// hill town (drawn before the hill so the hill hides the bases)
+o += '<ellipse cx="150" cy="246" rx="5.5" ry="22" fill="' + P.a + '" ' + s1 + '/><ellipse cx="296" cy="256" rx="5.5" ry="22" fill="' + P.a + '" ' + s1 + '/><ellipse cx="124" cy="262" rx="5" ry="18" fill="' + P.a + '" ' + s1 + '/>' +
+     '<rect x="132" y="256" width="28" height="30" fill="' + P.pale + '" ' + s1 + '/><polygon points="129,256 146,245 163,256" fill="' + P.b + '" ' + s1 + '/>' +
+     '<rect x="160" y="244" width="36" height="40" fill="' + P.e2 + '" ' + s1 + '/><polygon points="157,244 178,230 199,244" fill="' + P.b + '" ' + s1 + '/>' +
+     '<rect x="196" y="204" width="15" height="80" fill="' + P.pale + '" ' + s1 + '/><polygon points="193,204 203.5,188 214,204" fill="' + P.b + '" ' + s1 + '/>' +
+     '<path d="M200,222 v-8 a3.5,3.5 0 0,1 7,0 v8Z" fill="' + P.line + '"/>' +
+     '<rect x="214" y="236" width="42" height="50" fill="' + P.e2 + '" ' + s1 + '/><path d="M218,236 A17,17 0 0,1 252,236Z" fill="' + P.c + '" ' + s1 + '/><line x1="235" y1="219" x2="235" y2="210" ' + s1 + '/><line x1="231.5" y1="213" x2="238.5" y2="213" ' + s1 + '/>' +
+     '<rect x="256" y="250" width="30" height="36" fill="' + P.pale + '" ' + s1 + '/><polygon points="253,250 271,240 289,250" fill="' + P.b + '" ' + s1 + '/>' +
+     '<rect x="140" y="264" width="4" height="6" fill="' + P.line + '"/><rect x="150" y="264" width="4" height="6" fill="' + P.line + '"/><rect x="168" y="252" width="4" height="7" fill="' + P.line + '"/><rect x="182" y="252" width="4" height="7" fill="' + P.line + '"/>' +
+     '<rect x="224" y="246" width="4" height="8" fill="' + P.line + '"/><rect x="242" y="246" width="4" height="8" fill="' + P.line + '"/><rect x="264" y="258" width="4" height="6" fill="' + P.line + '"/><rect x="275" y="258" width="4" height="6" fill="' + P.line + '"/>';
+o += '<path d="M100,300 Q200,236 330,286 Q400,308 460,318 Q510,335 540,395 L100,395Z" fill="' + P.a2 + '" ' + s1 + '/>';
+// right hill with the three kings on camels
+o += '<path d="M385,395 Q425,322 480,312 Q600,286 750,306 L750,395Z" fill="' + P.a2 + '" ' + s1 + '/>';
+o += camel(585, 303, P.b) + camel(630, 302, P.c) + camel(675, 304, P.a);
+// foreground road
+o += '<path d="M100,348 Q300,322 425,342 Q600,364 750,338 L750,395 L100,395Z" fill="' + P.d2 + '" ' + s1 + '/>';
+o += '<path d="M190,372 q4,-8 8,0 M236,384 q4,-8 8,0 M450,380 q4,-8 8,0 M690,372 q4,-8 8,0 M500,362 q4,-8 8,0" fill="none" stroke="' + P.a + '" stroke-width="1.2" stroke-linecap="round"/>';
+// olive tree (left) and orange tree (right)
+o += '<path d="M129,392 Q133,366 127,350 L138,350 Q139,368 144,392Z" fill="' + P.e + '" ' + s1 + '/>' +
+     '<circle cx="117" cy="338" r="16" fill="' + P.a2 + '" ' + s1 + '/><circle cx="154" cy="344" r="15" fill="' + P.a2 + '" ' + s1 + '/><circle cx="138" cy="328" r="19" fill="' + P.a + '" ' + s1 + '/><circle cx="132" cy="350" r="12" fill="' + P.a2 + '" ' + s1 + '/>';
+o += '<path d="M714,392 L716,356 L724,356 L727,392Z" fill="' + P.e + '" ' + s1 + '/><circle cx="720" cy="338" r="27" fill="' + P.a + '" ' + s1 + '/>';
+[[707, 330], [724, 322], [733, 342], [712, 348], [721, 336], [702, 344], [736, 328]].forEach(function (q) { o += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4.2" fill="' + P.d + '" ' + s1 + '/>'; });
+// Joseph leading the donkey with Mary
+o += '<line x1="286" y1="378" x2="286" y2="318" ' + S + '/>' + person(300, 376, 62, P.e) +
+     '<line x1="309" y1="344" x2="330" y2="335" ' + s1 + '/>' + donkey(372, 378, -1, 1.15);
+// shepherd and sheep
+o += '<line x1="554" y1="380" x2="554" y2="322" ' + S + '/><path d="M554,322 Q554,313 561,316" fill="none" ' + S + '/>' + person(540, 378, 58, P.a) +
+     sheep(584, 382, -1, 1) + sheep(612, 375, -1, 1) + sheep(640, 384, -1, 1) + sheep(662, 377, -1, 0.65);
+o += '</g>';
+o += '<rect x="100" y="100" width="650" height="295" fill="none" stroke="' + P.line + '" stroke-width="1.3"/><rect x="105" y="105" width="640" height="285" fill="none" stroke="' + P.d + '" stroke-width="0.9"/>';
+
+// ----- lettering -----
+o += '<text x="' + CX + '" y="442" text-anchor="middle" class="chancery" font-size="26" fill="' + P.ink + '">A Christmas gift for my wife</text>';
+o += '<text x="' + CX + '" y="506" text-anchor="middle" class="chancery" font-size="62" fill="' + P.cd + '">A Ring of Diamonds</text>';
+o += '<g transform="translate(0,146)"><path d="M285,384 Q350,372 410,384 M440,384 Q500,396 565,384" fill="none" stroke="' + P.line + '" stroke-width="1" stroke-linecap="round"/>' +
+     '<polygon points="425,376 433,384 425,392 417,384" fill="' + P.b + '" ' + S + '/></g>';
+
+// ----- olive half-wreath with oranges -----
+function branch() {
+  var out = '', R = 208, k = 0, d = '';
+  for (var t = 97; t <= 203; t += 2) { var q = pt(R, t); d += (d ? ' L' : 'M') + f(q[0]) + ',' + f(q[1]); }
+  out += '<path d="' + d + '" fill="none" ' + S + '/>';
+  for (t = 104; t <= 204; t += 7, k++) {
+    var p = pt(R, t), side = k % 2 ? 1 : -1;
+    out += '<g transform="translate(' + f(p[0]) + ',' + f(p[1]) + ') rotate(' + (t + 90 + side * 42) + ')"><ellipse cx="15" cy="0" rx="15" ry="5.2" fill="' + (k % 2 ? P.a : P.a2) + '" ' + S + '/></g>';
+  }
+  [118, 153, 188].forEach(function (t2, n) {
+    var p2 = pt(R + (n % 2 ? -4 : 4), t2);
+    out += '<circle cx="' + f(p2[0]) + '" cy="' + f(p2[1]) + '" r="10.5" fill="' + (n % 2 ? P.d : P.b2) + '" ' + S + '/><circle cx="' + f(p2[0] - 3) + '" cy="' + f(p2[1] - 3.5) + '" r="1.3" fill="' + P.line + '"/>';
+  });
+  return out;
+}
+o += '<g transform="translate(425,694) scale(0.74) translate(-425,-600)">';
+var br = branch();
+o += br + '<g transform="translate(850,0) scale(-1,1)">' + br + '</g>';
+o += '<polygon points="425,808 395,792 395,824" fill="' + P.b + '" ' + S + '/><polygon points="425,808 455,792 455,824" fill="' + P.b2 + '" ' + S + '/>' +
+     '<polygon points="425,808 411,840 422,832" fill="' + P.b + '" ' + S + '/><polygon points="425,808 439,840 428,832" fill="' + P.b2 + '" ' + S + '/>' +
+     '<circle cx="425" cy="808" r="6.5" fill="' + P.b + '" ' + S + '/>';
+
+// ----- the loop of diamonds -----
+var RO = 164, RI = 116, RM = 140, N = 22;
+o += '<path fill-rule="evenodd" d="M' + (CX - RO) + ',' + CY + ' a' + RO + ',' + RO + ' 0 1,0 ' + (2 * RO) + ',0 a' + RO + ',' + RO + ' 0 1,0 ' + (-2 * RO) + ',0 Z M' + (CX - RI) + ',' + CY + ' a' + RI + ',' + RI + ' 0 1,0 ' + (2 * RI) + ',0 a' + RI + ',' + RI + ' 0 1,0 ' + (-2 * RI) + ',0 Z" fill="' + P.d2 + '" ' + S + '/>';
+o += '<circle cx="' + CX + '" cy="' + CY + '" r="' + (RO - 4.5) + '" fill="none" stroke="' + P.d + '" stroke-width="2" stroke-dasharray="0.6 3.2" stroke-linecap="round"/>';
+o += '<circle cx="' + CX + '" cy="' + CY + '" r="' + (RI + 4.5) + '" fill="none" stroke="' + P.d + '" stroke-width="2" stroke-dasharray="0.6 3.2" stroke-linecap="round"/>';
+for (i = 0; i < N; i++) {
+  var ang = i * 360 / N - 90, g = pt(RM, ang), gap = pt(RM, ang + 180 / N), k2, fac = '', oct = [];
+  o += '<circle cx="' + f(gap[0]) + '" cy="' + f(gap[1]) + '" r="3" fill="' + P.d + '" stroke="' + P.line + '" stroke-width="0.7"/>';
+  for (k2 = 0; k2 < 8; k2++) {
+    var v = pt(8.5, ang + k2 * 45 + 22.5, g[0], g[1]), w = pt(16.5, ang + k2 * 45 + 22.5, g[0], g[1]);
+    oct.push(f(v[0]) + ',' + f(v[1]));
+    fac += '<line x1="' + f(v[0]) + '" y1="' + f(v[1]) + '" x2="' + f(w[0]) + '" y2="' + f(w[1]) + '" stroke="' + P.c + '" stroke-width="0.8"/>';
+  }
+  o += '<circle cx="' + f(g[0]) + '" cy="' + f(g[1]) + '" r="16.5" fill="' + P.gem + '" ' + S + '/>' + fac +
+       '<polygon points="' + oct.join(' ') + '" fill="#fff" stroke="' + P.c + '" stroke-width="0.9"/>';
+}
+[[212, 462, 9], [640, 482, 12], [652, 700, 8], [196, 676, 11], [560, 426, 7], [300, 430, 6]].forEach(function (s) { o += star4(s[0], s[1], s[2], s[2] * 1.5, P.d2, 0.2); });
+
+o += '<text text-anchor="middle" class="hoefler" font-style="italic" font-size="22" fill="' + P.ink + '">' +
+     '<tspan x="' + CX + '" y="579">to wear beside</tspan><tspan x="' + CX + '" y="607">your wedding and</tspan><tspan x="' + CX + '" y="635">engagement rings</tspan></text>';
+
+o += '</g>';
+
+// ----- foot -----
+o += '<text x="' + CX + '" y="908" text-anchor="middle" class="hoefler" font-size="15" letter-spacing="4" fill="' + P.b + '">CHRISTMAS  ·  ANNO DOMINI MMXXVI</text>';
+o += '<text x="' + CX + '" y="954" text-anchor="middle" class="chancery" font-size="30" fill="' + P.ink + '">With all my love,</text>';
+o += '<line x1="295" y1="1000" x2="555" y2="1000" stroke="' + P.line + '" stroke-width="0.9"/>';
+
+document.getElementById('page').innerHTML = o;
+</script>
+</body>
+</html>

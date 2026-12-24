@@ -21,3 +21,10 @@ To rebuild a PDF with Chrome:
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
   --print-to-pdf=Gift-tags-Dickens.pdf "file://$PWD/tag-ideas.html?sheet=dickens"
 ```
+
+## Also in this repo
+
+- `ring-certificate/` — a drawn gift certificate for a diamond ring, in two versions: portrait with a tile border (`Ring-gift-certificate.pdf`) and a full-page landscape scene (`Ring-gift-certificate-SCENE.pdf`). Sources: `ring-certificate.html`, `ring-scene.html`.
+- `gift-flyers/` — seven drawn one-page gift flyers (`Christmas-gift-flyers-DRAWN.pdf`). Source: `cartoon.html`.
+
+Everything here is drawn in the page itself (inline SVG); there are no photos.

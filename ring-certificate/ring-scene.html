@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ring gift certificate: scene</title>
+<style>
+  @page { size: 11in 8.5in; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  svg#page { width: 11in; height: 8.5in; display: block; }
+  .chancery { font-family: "Apple Chancery", "Hoefler Text", Georgia, serif; }
+  .hoefler { font-family: "Hoefler Text", Baskerville, Georgia, serif; }
+</style>
+</head>
+<body>
+<svg id="page" viewBox="0 0 1100 850" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Landscape ring certificate: the Mediterranean Christmas scene fills the page and the words sit in the hills and road.
+// Vector only. The scene is drawn in "scene" coordinates (x 100..750, y 100..) and scaled 1.6x onto the page.
+var V = { line: '#3f3630', skin: '#f6dcc0', white: '#fffaf0',
+  mount: '#7d8fc9', sea: '#3f9ccf', hill1: '#9ccf63', hill2: '#86bf55', road: '#f3d58a',
+  wall1: '#fff6e0', wall2: '#f6e3bd', roof: '#d9603f', dome: '#3d68b8', cypress: '#3f7f4a',
+  olive1: '#8fb36a', olive2: '#a9c77f', trunk: '#9a7350', orangeTree: '#4f9a4f', orange: '#f59a23',
+  joseph: '#a8683c', mary: '#2f5fc0', halo: '#ffe08a', haloLine: '#e9b62a', donkey: '#9c8571',
+  shepherd: '#4d8f5a', sheepHead: '#6b5a4c', king1: '#d24a3a', king2: '#7a4fb0', king3: '#1f9a82', camel: '#e9bf6e',
+  hull: '#8a5a3a', gold: '#f6c531', gold2: '#ffe68f', gem: '#eaf6ff', facet: '#5fa3d8',
+  hillText: '#4f8a2f', roadTitle: '#a56a1d', roadText: '#9a742c' };
+var s1 = 'stroke="' + V.line + '" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"';
+var S = 'stroke="' + V.line + '" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"';
+function f(n) { return n.toFixed(1); }
+function pt(r, deg, cx, cy) { var a = deg * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+function star4(x, y, rx, ry, fill, k, st) {
+  k = k || 0.16;
+  return '<polygon points="' + [x, y - ry, x + rx * k, y - ry * k, x + rx, y, x + rx * k, y + ry * k, x, y + ry, x - rx * k, y + ry * k, x - rx, y, x - rx * k, y - ry * k].join(',') + '" fill="' + fill + '" ' + (st || S) + '/>';
+}
+function person(x, y, h, fill) {
+  return '<path d="M' + f(x - 0.2 * h) + ',' + y + ' Q' + f(x - 0.2 * h) + ',' + f(y - 0.58 * h) + ' ' + x + ',' + f(y - 0.74 * h) + ' Q' + f(x + 0.2 * h) + ',' + f(y - 0.58 * h) + ' ' + f(x + 0.2 * h) + ',' + y + 'Z" fill="' + fill + '" ' + s1 + '/>' +
+    '<circle cx="' + x + '" cy="' + f(y - 0.84 * h) + '" r="' + f(0.105 * h) + '" fill="' + V.skin + '" ' + s1 + '/>' +
+    '<path d="M' + f(x - 0.105 * h) + ',' + f(y - 0.84 * h) + ' A' + f(0.105 * h) + ',' + f(0.105 * h) + ' 0 0,1 ' + f(x + 0.105 * h) + ',' + f(y - 0.84 * h) + 'Z" fill="' + fill + '" ' + s1 + '/>';
+}
+function donkey(x, y, dir, k) {
+  var L = 'stroke="' + V.line + '" stroke-width="2" stroke-linecap="round"';
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + (dir * k) + ',' + k + ')">' +
+    '<line x1="-13" y1="-12" x2="-14" y2="0" ' + L + '/><line x1="-8" y1="-12" x2="-7" y2="0" ' + L + '/><line x1="9" y1="-12" x2="8" y2="0" ' + L + '/><line x1="14" y1="-12" x2="15" y2="0" ' + L + '/>' +
+    '<path d="M-19,-21 Q-26,-14 -23,-6" fill="none" ' + s1 + '/>' +
+    '<polygon points="24,-42 22,-53 27,-44" fill="' + V.donkey + '" ' + s1 + '/><polygon points="27,-43 29,-54 32,-42" fill="' + V.donkey + '" ' + s1 + '/>' +
+    '<path d="M12,-27 L24,-43 L37,-38 L35,-32 L25,-31 L18,-15 Z" fill="' + V.donkey + '" ' + s1 + '/>' +
+    '<ellipse cx="0" cy="-20" rx="20" ry="10" fill="' + V.donkey + '" ' + s1 + '/>' +
+    '<circle cx="31" cy="-38" r="0.9" fill="' + V.line + '"/>' +
+    '<circle cx="-1" cy="-61" r="9.5" fill="' + V.halo + '" stroke="' + V.haloLine + '" stroke-width="1"/>' +
+    '<path d="M-11,-18 Q-12,-48 -1,-55 Q10,-48 9,-18 Q-1,-13 -11,-18Z" fill="' + V.mary + '" ' + s1 + '/>' +
+    '<circle cx="-1" cy="-61" r="5.5" fill="' + V.skin + '" ' + s1 + '/>' +
+    '<path d="M-6.5,-61 A5.5,5.5 0 0,1 4.5,-61Z" fill="' + V.mary + '" ' + s1 + '/></g>';
+}
+function sheep(x, y, dir, k) {
+  var L = 'stroke="' + V.line + '" stroke-width="1.6" stroke-linecap="round"';
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + (dir * k) + ',' + k + ')">' +
+    '<line x1="-6" y1="-5" x2="-6" y2="0" ' + L + '/><line x1="5" y1="-5" x2="5" y2="0" ' + L + '/>' +
+    '<ellipse cx="0" cy="-10" rx="11" ry="7" fill="' + V.white + '" ' + s1 + '/><ellipse cx="12" cy="-13" rx="4.2" ry="3.4" fill="' + V.sheepHead + '" ' + s1 + '/></g>';
+}
+function camel(x, y, fill) {
+  var L = 'stroke="' + V.line + '" stroke-width="1.6" stroke-linecap="round"';
+  return '<g transform="translate(' + x + ',' + y + ') scale(-1,1)">' +
+    '<line x1="-11" y1="-14" x2="-12" y2="0" ' + L + '/><line x1="-6" y1="-14" x2="-5" y2="0" ' + L + '/><line x1="7" y1="-14" x2="6" y2="0" ' + L + '/><line x1="12" y1="-14" x2="13" y2="0" ' + L + '/>' +
+    '<circle cx="-1" cy="-27" r="7.5" fill="' + V.camel + '" ' + s1 + '/>' +
+    '<path d="M12,-23 Q20,-26 20,-40 L26,-45 L32,-42 L31,-38 L25,-38 Q25,-24 16,-15 Z" fill="' + V.camel + '" ' + s1 + '/>' +
+    '<ellipse cx="0" cy="-20" rx="16" ry="8" fill="' + V.camel + '" ' + s1 + '/>' +
+    person(-1, -27, 26, fill) +
+    '<polygon points="-5,-51.5 -5,-57 -3,-54 -1,-58 1,-54 3,-57 3,-51.5" fill="' + V.gold + '" ' + s1 + '/></g>';
+}
+
+var o = '', i;
+o += '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9fe0"/><stop offset="0.55" stop-color="#a9d2f3"/><stop offset="1" stop-color="#fde3ad"/></linearGradient>' +
+     '<clipPath id="frame"><rect x="30" y="30" width="1040" height="790"/></clipPath>' +
+     '<path id="tHill" d="M161,489 Q326,480 491,521"/><path id="tHill2" d="M657,524 Q814,489 971,505"/>' +
+     '<path id="tTitle" d="M150,722 Q550,690 950,722"/><path id="tLine" d="M210,766 Q550,738 890,766"/></defs>';
+o += '<g clip-path="url(#frame)">';
+o += '<rect x="30" y="30" width="1040" height="420" fill="url(#sky)"/>';
+[[90, 70], [170, 150], [250, 60], [330, 210], [395, 95], [720, 80], [800, 190], [880, 60], [960, 150], [1030, 90], [690, 250], [130, 250], [1010, 255], [300, 130]].forEach(function (q) { o += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="2.2" fill="#fffdf2"/>'; });
+
+// ----- the star inside a loop of diamonds -----
+var CX = 550, CY = 165, RO = 94, RI = 66, RM = 80, N = 18;
+for (i = 0; i < 32; i++) {
+  var a1 = pt(RO + 7, i * 11.25, CX, CY), a2 = pt(i % 2 ? RO + 22 : RO + 36, i * 11.25, CX, CY);
+  o += '<line x1="' + f(a1[0]) + '" y1="' + f(a1[1]) + '" x2="' + f(a2[0]) + '" y2="' + f(a2[1]) + '" stroke="' + V.gold2 + '" stroke-width="2" stroke-linecap="round"/>';
+}
+o += '<path fill-rule="evenodd" d="M' + (CX - RO) + ',' + CY + ' a' + RO + ',' + RO + ' 0 1,0 ' + (2 * RO) + ',0 a' + RO + ',' + RO + ' 0 1,0 ' + (-2 * RO) + ',0 Z M' + (CX - RI) + ',' + CY + ' a' + RI + ',' + RI + ' 0 1,0 ' + (2 * RI) + ',0 a' + RI + ',' + RI + ' 0 1,0 ' + (-2 * RI) + ',0 Z" fill="' + V.gold + '" ' + S + '/>';
+for (i = 0; i < N; i++) {
+  var ang = i * 360 / N - 90, g = pt(RM, ang, CX, CY), k2, fac = '', oct = [];
+  for (k2 = 0; k2 < 8; k2++) {
+    var v = pt(5.6, ang + k2 * 45 + 22.5, g[0], g[1]), w = pt(11, ang + k2 * 45 + 22.5, g[0], g[1]);
+    oct.push(f(v[0]) + ',' + f(v[1]));
+    fac += '<line x1="' + f(v[0]) + '" y1="' + f(v[1]) + '" x2="' + f(w[0]) + '" y2="' + f(w[1]) + '" stroke="' + V.facet + '" stroke-width="0.8"/>';
+  }
+  o += '<circle cx="' + f(g[0]) + '" cy="' + f(g[1]) + '" r="11" fill="' + V.gem + '" ' + S + '/>' + fac + '<polygon points="' + oct.join(' ') + '" fill="#fff" stroke="' + V.facet + '" stroke-width="0.9"/>';
+}
+o += '<g transform="rotate(45 ' + CX + ' ' + CY + ')">' + star4(CX, CY, 30, 30, '#fffdf2', 0.24) + '</g>' + star4(CX, CY, 38, 56, V.gold, 0.18) +
+     '<polygon points="' + [CX, CY - 56, CX + 6.8, CY - 10, CX + 38, CY, CX + 6.8, CY + 10, CX, CY + 56].join(',') + '" fill="' + V.gold2 + '" ' + S + '/>';
+
+// ----- scene -----
+o += '<g transform="translate(30,150) scale(1.6) translate(-100,-100)">';
+o += '<path d="M90,262 Q180,212 260,250 Q340,204 430,246 Q520,210 610,250 Q690,224 760,256 L760,560 L90,560Z" fill="' + V.mount + '" ' + s1 + '/>';
+o += '<rect x="90" y="268" width="670" height="80" fill="' + V.sea + '" ' + s1 + '/>';
+o += '<path d="M440,278 q6,-4 12,0 M520,274 q6,-4 12,0 M560,286 q6,-4 12,0 M455,296 q6,-4 12,0 M610,278 q6,-4 12,0 M690,284 q6,-4 12,0 M540,300 q6,-4 12,0 M420,288 q6,-4 12,0" fill="none" stroke="#e6f4fb" stroke-width="1.1" stroke-linecap="round"/>';
+o += '<line x1="486" y1="282" x2="486" y2="248" ' + s1 + '/><line x1="500" y1="282" x2="500" y2="256" ' + s1 + '/>' +
+     '<path d="M476,252 Q486,258 496,252 L495,268 Q486,273 477,268Z" fill="' + V.white + '" ' + s1 + '/>' +
+     '<path d="M494,259 Q500,263 507,259 L506,271 Q500,275 495,271Z" fill="' + V.white + '" ' + s1 + '/>' +
+     '<polygon points="486,248 494,245 486,242" fill="' + V.king1 + '" ' + s1 + '/>' +
+     '<path d="M468,276 L468,282 L512,282 L506,292 L474,292 Z" fill="' + V.hull + '" ' + s1 + '/>';
+o += '<ellipse cx="150" cy="246" rx="5.5" ry="22" fill="' + V.cypress + '" ' + s1 + '/><ellipse cx="296" cy="256" rx="5.5" ry="22" fill="' + V.cypress + '" ' + s1 + '/><ellipse cx="124" cy="262" rx="5" ry="18" fill="' + V.cypress + '" ' + s1 + '/>' +
+     '<rect x="132" y="256" width="28" height="30" fill="' + V.wall1 + '" ' + s1 + '/><polygon points="129,256 146,245 163,256" fill="' + V.roof + '" ' + s1 + '/>' +
+     '<rect x="160" y="244" width="36" height="40" fill="' + V.wall2 + '" ' + s1 + '/><polygon points="157,244 178,230 199,244" fill="' + V.roof + '" ' + s1 + '/>' +
+     '<rect x="196" y="204" width="15" height="80" fill="' + V.wall1 + '" ' + s1 + '/><polygon points="193,204 203.5,188 214,204" fill="' + V.roof + '" ' + s1 + '/>' +
+     '<path d="M200,222 v-8 a3.5,3.5 0 0,1 7,0 v8Z" fill="' + V.line + '"/>' +
+     '<rect x="214" y="236" width="42" height="50" fill="' + V.wall2 + '" ' + s1 + '/><path d="M218,236 A17,17 0 0,1 252,236Z" fill="' + V.dome + '" ' + s1 + '/><line x1="235" y1="219" x2="235" y2="210" ' + s1 + '/><line x1="231.5" y1="213" x2="238.5" y2="213" ' + s1 + '/>' +
+     '<rect x="256" y="250" width="30" height="36" fill="' + V.wall1 + '" ' + s1 + '/><polygon points="253,250 271,240 289,250" fill="' + V.roof + '" ' + s1 + '/>' +
+     '<rect x="140" y="264" width="4" height="6" fill="' + V.line + '"/><rect x="150" y="264" width="4" height="6" fill="' + V.line + '"/><rect x="168" y="252" width="4" height="7" fill="' + V.line + '"/><rect x="182" y="252" width="4" height="7" fill="' + V.line + '"/>' +
+     '<rect x="224" y="246" width="4" height="8" fill="' + V.line + '"/><rect x="242" y="246" width="4" height="8" fill="' + V.line + '"/><rect x="264" y="258" width="4" height="6" fill="' + V.line + '"/><rect x="275" y="258" width="4" height="6" fill="' + V.line + '"/>';
+o += '<path d="M90,304 Q200,236 330,286 Q400,308 460,318 Q510,335 540,560 L90,560Z" fill="' + V.hill1 + '" ' + s1 + '/>';
+o += '<path d="M385,560 Q425,322 480,312 Q600,286 760,306 L760,560Z" fill="' + V.hill2 + '" ' + s1 + '/>';
+o += camel(585, 303, V.king1) + camel(630, 302, V.king2) + camel(675, 304, V.king3);
+o += '<path d="M90,348 Q300,322 425,342 Q600,364 760,338 L760,560 L90,560Z" fill="' + V.road + '" ' + s1 + '/>';
+o += '<path d="M200,372 q4,-8 8,0 M250,392 q4,-8 8,0 M455,384 q4,-8 8,0 M690,378 q4,-8 8,0 M500,366 q4,-8 8,0 M180,404 q4,-8 8,0 M470,410 q4,-8 8,0 M700,410 q4,-8 8,0" fill="none" stroke="#5c9a3f" stroke-width="1.2" stroke-linecap="round"/>';
+o += '<path d="M129,392 Q133,366 127,350 L138,350 Q139,368 144,392Z" fill="' + V.trunk + '" ' + s1 + '/>' +
+     '<circle cx="117" cy="338" r="16" fill="' + V.olive2 + '" ' + s1 + '/><circle cx="154" cy="344" r="15" fill="' + V.olive2 + '" ' + s1 + '/><circle cx="138" cy="328" r="19" fill="' + V.olive1 + '" ' + s1 + '/><circle cx="132" cy="350" r="12" fill="' + V.olive2 + '" ' + s1 + '/>';
+o += '<path d="M714,392 L716,356 L724,356 L727,392Z" fill="' + V.trunk + '" ' + s1 + '/><circle cx="720" cy="338" r="27" fill="' + V.orangeTree + '" ' + s1 + '/>';
+[[707, 330], [724, 322], [733, 342], [712, 348], [721, 336], [702, 344], [736, 328]].forEach(function (q) { o += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4.2" fill="' + V.orange + '" ' + s1 + '/>'; });
+o += '<line x1="316" y1="405" x2="316" y2="345" ' + s1 + '/>' + person(330, 403, 62, V.joseph) +
+     '<line x1="339" y1="371" x2="361" y2="365" ' + s1 + '/>' + donkey(402, 405, -1, 1.15);
+o += '<line x1="554" y1="407" x2="554" y2="349" ' + s1 + '/><path d="M554,349 Q554,340 561,343" fill="none" ' + s1 + '/>' + person(540, 405, 58, V.shepherd) +
+     sheep(584, 409, -1, 1) + sheep(612, 402, -1, 1) + sheep(640, 411, -1, 1) + sheep(662, 404, -1, 0.65);
+o += '</g>';
+
+// ----- words, set into the hills and the road -----
+o += '<text class="chancery" font-size="25" fill="' + V.hillText + '" text-anchor="middle"><textPath href="#tHill" startOffset="50%">A Christmas gift for my wife</textPath></text>';
+o += '<text class="hoefler" font-size="12" letter-spacing="2.4" fill="' + V.hillText + '" text-anchor="middle"><textPath href="#tHill2" startOffset="50%">CHRISTMAS · ANNO DOMINI MMXXVI</textPath></text>';
+o += '<text class="chancery" font-size="66" fill="' + V.roadTitle + '" text-anchor="middle"><textPath href="#tTitle" startOffset="50%">A Ring of Diamonds</textPath></text>';
+o += '<text class="hoefler" font-style="italic" font-size="23" fill="' + V.roadText + '" text-anchor="middle"><textPath href="#tLine" startOffset="50%">to wear beside your wedding and engagement rings</textPath></text>';
+o += '<text x="590" y="806" text-anchor="end" class="chancery" font-size="27" fill="' + V.roadText + '">With all my love,</text>';
+o += '<line x1="602" y1="808" x2="820" y2="808" stroke="' + V.roadText + '" stroke-width="1"/>';
+o += '</g>';
+o += '<rect x="30" y="30" width="1040" height="790" fill="none" stroke="' + V.line + '" stroke-width="2"/>';
+document.getElementById('page').innerHTML = o;
+</script>
+</body>
+</html>

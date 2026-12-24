@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Christmas gift flyers (drawn)</title>
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: #dedad2; font: 11pt/1.45 "Avenir Next", -apple-system, "Helvetica Neue", Arial, sans-serif; color: #17140f; }
+
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem 1rem; background: #17140f; font-size: .8rem; }
+  .bar button { font: inherit; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: .35rem .8rem; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: #fff; color: #17140f; border-color: #fff; }
+  .bar .sp { flex: 1; }
+  .stage { padding: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+
+  /* one sheet = one printed page. White paper, line drawings, no photos: prints fast. */
+  .sheet { position: relative; width: 8.5in; height: 11in; overflow: hidden; background: #fff; flex: none; zoom: .8;
+           box-shadow: 0 10px 40px rgba(0,0,0,.2); padding: .6in .65in .55in; display: flex; flex-direction: column; }
+  body.one .sheet:not(.current) { display: none; }
+
+  .eyebrow { margin: 0; font-size: 8pt; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+  h1 { font: 400 42pt/1.02 "Didot", "Bodoni 72", Georgia, serif; letter-spacing: -.01em; margin: .1in 0 .06in; }
+  .sub { margin: 0; font-size: 13pt; color: #4d463c; }
+  header { padding-bottom: .17in; border-bottom: 1.5pt solid #17140f; }
+
+  .art { flex: none; height: 5.1in; margin: .2in 0 .1in; display: flex; align-items: center; justify-content: center; }
+  .art svg { height: 100%; width: auto; max-width: 100%; }
+  .art svg * { stroke-linecap: round; stroke-linejoin: round; }
+
+  .info { display: grid; grid-template-columns: 1.1fr 1fr; gap: .35in; }
+  h2 { margin: 0 0 .06in; padding-bottom: .04in; font-size: 8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); border-bottom: .75pt solid #cfc8b8; }
+  .info p { margin: 0; }
+  .info ul { margin: 0; padding-left: .16in; }
+  .info li { margin: .03in 0; }
+  .info li::marker { color: var(--accent); }
+
+  footer { margin-top: auto; display: flex; gap: .4in; align-items: flex-end; }
+  footer span { flex: 1; border-bottom: 1pt solid #17140f; padding-bottom: .3in; font-size: 8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #6d6455; }
+  footer em { flex: none; font: italic 400 16pt/1 "Didot", "Bodoni 72", Georgia, serif; color: var(--accent); }
+
+  /* the ring: its own design */
+  .sheet.ring { padding: 0; align-items: center; text-align: center; --accent: #9b7a2f; }
+  .ring .edge { position: absolute; inset: .38in; border: 1pt solid #9b7a2f; }
+  .ring .edge::after { content: ""; position: absolute; inset: .07in; border: .5pt solid #9b7a2f; }
+  .ring .eyebrow { letter-spacing: .42em; font-size: 9pt; margin-top: 1.05in; }
+  .ring h1 { font-size: 52pt; font-style: italic; margin: .16in 0 .08in; }
+  .ring .sub { font-size: 14pt; letter-spacing: .04em; }
+  .ring .art { height: 5.0in; margin: .35in 0 0; }
+  .ring .sign { margin-top: auto; margin-bottom: .95in; width: 4.6in; display: flex; align-items: flex-end; gap: .2in; }
+  .ring .sign em { font: italic 400 18pt/1 "Didot", "Bodoni 72", Georgia, serif; color: #9b7a2f; white-space: nowrap; }
+  .ring .sign span { flex: 1; border-bottom: .75pt solid #9b7a2f; }
+
+  @media print {
+    body { background: none; }
+    .bar { display: none; }
+    .stage { padding: 0; gap: 0; display: block; }
+    .sheet { zoom: 1; box-shadow: none; break-after: page; }
+    .sheet:last-child { break-after: auto; }
+  }
+</style>
+</head>
+<body class="one">
+
+<div class="bar" id="bar"></div>
+<div class="stage" id="stage"></div>
+
+<script>
+  // Drawings are plain SVG: black outlines, a few flat colours. K = outline style, star() = a four-point sparkle.
+  var K = 'stroke="#17140f" stroke-width="3.5"';
+  function star(x, y, r, c) {
+    return '<path d="M' + x + ' ' + (y - r) + ' Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + ' Q' + x + ' ' + y + ' ' + x + ' ' + (y + r) +
+           ' Q' + x + ' ' + y + ' ' + (x - r) + ' ' + y + ' Q' + x + ' ' + y + ' ' + x + ' ' + (y - r) + ' Z" fill="' + c + '" stroke="' + c + '" stroke-width="2"/>';
+  }
+  function spin(inner, n, cx, cy, offset) {
+    var out = ''; for (var i = 0; i < n; i++) out += '<g transform="rotate(' + (offset + i * 360 / n) + ' ' + cx + ' ' + cy + ')">' + inner + '</g>'; return out;
+  }
+  var ART = {
+    bowl: '<svg viewBox="0 0 400 300">' +
+      '<path d="M96 66 q-16 -20 0 -40 M70 78 q-28 -32 0 -64 M44 90 q-40 -44 0 -88" fill="none" stroke="#a3271f" stroke-width="3.5"/>' +
+      '<ellipse cx="200" cy="250" rx="108" ry="26" fill="#f0b9ae" ' + K + '/>' +
+      '<path d="M104 244 q96 26 192 0" fill="none" ' + K + '/>' +
+      '<path d="M72 122 C72 200 128 242 200 242 C272 242 328 200 328 122 Z" fill="#f1d684" ' + K + '/>' +
+      '<path d="M80 158 C112 196 288 196 320 158" fill="none" ' + K + '/>' +
+      '<ellipse cx="200" cy="122" rx="128" ry="34" fill="#f8e8b4" ' + K + '/>' +
+      '<ellipse cx="200" cy="127" rx="110" ry="25" fill="#d9b451" ' + K + '/>' +
+      '<circle cx="200" cy="208" r="17" fill="#d9483b" ' + K + '/><path d="M190 203 h20 l-10 15 z" fill="#fff" stroke="#17140f" stroke-width="2"/>' +
+      '<g transform="rotate(40 304 104)"><rect x="291" y="22" width="26" height="128" rx="13" fill="#c98a4b" ' + K + '/><path d="M291 86 v-51 a13 13 0 0 1 26 0 v51 z" fill="#d9483b" ' + K + '/></g>' +
+      '</svg>',
+    lamp: '<svg viewBox="0 0 400 300">' +
+      spin('<path d="M200 14 v14" fill="none" stroke="#1f4f8f" stroke-width="3.5"/>', 9, 200, 118, -120) +
+      '<circle cx="200" cy="30" r="7" fill="#e3c06a" ' + K + '/>' +
+      '<path d="M180 56 h40 l-7 -18 h-26 z" fill="#e3c06a" ' + K + '/>' +
+      '<circle cx="200" cy="120" r="66" fill="#cfe9f2" ' + K + '/>' +
+      spin('<path d="M200 62 l13 22 l-13 22 l-13 -22 z" fill="#3b7dc4" stroke="#17140f" stroke-width="2.5"/>', 8, 200, 120, 0) +
+      spin('<circle cx="200" cy="70" r="6" fill="#e0564a" stroke="#17140f" stroke-width="2.5"/>', 8, 200, 120, 22.5) +
+      '<circle cx="200" cy="120" r="15" fill="#f4b266" ' + K + '/>' +
+      '<path d="M183 184 h34 l7 14 h-48 z" fill="#e3c06a" ' + K + '/>' +
+      '<rect x="194" y="198" width="12" height="52" fill="#e3c06a" ' + K + '/>' +
+      '<ellipse cx="200" cy="222" rx="17" ry="10" fill="#e3c06a" ' + K + '/>' +
+      '<path d="M146 276 q54 -44 108 0 z" fill="#e3c06a" ' + K + '/>' +
+      '<ellipse cx="200" cy="276" rx="60" ry="9" fill="#e3c06a" ' + K + '/>' +
+      '</svg>',
+    bra: '<svg viewBox="0 0 400 300">' +
+      '<path d="M132 22 L120 96 M268 22 L280 96" fill="none" ' + K + '/>' +
+      '<path d="M92 100 L56 108 L60 134 L104 142 Z M308 100 L344 108 L340 134 L296 142 Z" fill="#f6d3dc" ' + K + '/>' +
+      '<path d="M92 98 Q140 78 196 110 Q192 160 140 160 Q94 156 92 98 Z" fill="#f6d3dc" ' + K + '/>' +
+      '<path d="M308 98 Q260 78 204 110 Q208 160 260 160 Q306 156 308 98 Z" fill="#f6d3dc" ' + K + '/>' +
+      '<path d="M100 106 Q142 92 188 116 M300 106 Q258 92 212 116" fill="none" stroke="#a8556b" stroke-width="3" stroke-dasharray="1 8"/>' +
+      '<path d="M200 118 l-14 -9 v18 z M200 118 l14 -9 v18 z" fill="#a8556b" stroke="#17140f" stroke-width="2.5"/><circle cx="200" cy="118" r="4" fill="#a8556b" stroke="#17140f" stroke-width="2"/>' +
+      '<path d="M108 190 H292 L278 232 Q232 238 216 284 H184 Q168 238 122 232 Z" fill="#f6d3dc" ' + K + '/>' +
+      '<path d="M112 203 H288" fill="none" stroke="#a8556b" stroke-width="3" stroke-dasharray="1 8"/>' +
+      '<path d="M200 197 l-12 -8 v16 z M200 197 l12 -8 v16 z" fill="#a8556b" stroke="#17140f" stroke-width="2.5"/><circle cx="200" cy="197" r="3.5" fill="#a8556b" stroke="#17140f" stroke-width="2"/>' +
+      '</svg>',
+    desk: '<svg viewBox="0 0 400 300">' +
+      '<path d="M296 96 q-8 -12 0 -22 q8 -10 0 -22 M312 96 q-8 -12 0 -22 q8 -10 0 -22" fill="none" stroke="#8a5a2b" stroke-width="3.5"/>' +
+      '<path d="M66 214 L48 280 M106 214 L88 280 M40 280 H98 M334 214 L352 280 M294 214 L312 280 M302 280 H360" fill="none" ' + K + '/>' +
+      '<path d="M62 150 H338 L374 198 H26 Z" fill="#f0cf9c" ' + K + '/>' +
+      '<path d="M26 198 H374 V214 H26 Z" fill="#dcae6c" ' + K + '/>' +
+      '<path d="M120 188 H256 L246 164 H130 Z" fill="#dfe3e8" ' + K + '/>' +
+      '<path d="M130 164 H246 L252 74 H124 Z" fill="#f1f3f6" ' + K + '/>' +
+      '<path d="M140 154 H236 L240 86 H136 Z" fill="#c4def0" stroke="#17140f" stroke-width="2.5"/>' +
+      '<path d="M286 108 h36 v44 q0 10 -10 10 h-16 q-10 0 -10 -10 z" fill="#fff" ' + K + '/>' +
+      '<path d="M322 118 q18 4 0 30" fill="none" ' + K + '/>' +
+      '</svg>',
+    tooth: '<svg viewBox="0 0 400 300">' +
+      '<path d="M140 62 C160 42 185 54 200 58 C215 54 240 42 260 62 C286 88 276 134 262 164 C252 190 250 262 236 262 C222 262 222 200 200 200 C178 200 178 262 164 262 C150 262 148 190 138 164 C124 134 114 88 140 62 Z" fill="#fff" ' + K + '/>' +
+      '<path d="M156 84 q-14 18 -8 44" fill="none" stroke="#cfc8b8" stroke-width="3.5"/>' +
+      '<path d="M200 92 L226 110 L200 150 L174 110 Z" fill="#d8bdf0" ' + K + '/>' +
+      '<path d="M174 110 H226 M188 110 L200 92 L212 110 L200 150 Z" fill="none" stroke="#17140f" stroke-width="2.5"/>' +
+      star(292, 62, 22, '#7a3f9a') + star(106, 88, 15, '#7a3f9a') + star(318, 150, 13, '#7a3f9a') + star(88, 190, 10, '#7a3f9a') +
+      '<path d="M60 250 l12 -10 l12 10 l-12 16 z" fill="#f4b266" stroke="#17140f" stroke-width="2.5"/>' +
+      '<path d="M98 268 l10 -8 l10 8 l-10 14 z" fill="#8fd0e8" stroke="#17140f" stroke-width="2.5"/>' +
+      '<path d="M300 258 l12 -10 l12 10 l-12 16 z" fill="#f29bb5" stroke="#17140f" stroke-width="2.5"/>' +
+      '<path d="M334 226 l10 -8 l10 8 l-10 14 z" fill="#a8e0a0" stroke="#17140f" stroke-width="2.5"/>' +
+      '</svg>',
+    yoga: '<svg viewBox="0 0 400 300">' +
+      '<path d="M84 246 H330 L372 276 H42 Z" fill="#f6d9b8" ' + K + '/>' +
+      '<path d="M100 150 H320 a22 39 0 0 1 0 78 H100 Z" fill="#a9dcd8" ' + K + '/>' +
+      '<ellipse cx="100" cy="189" rx="22" ry="39" fill="#d6efed" ' + K + '/>' +
+      '<path d="M100 164 a12 22 0 1 0 6 44 a8 15 0 1 0 -8 -28 a4 8 0 1 0 3 12" fill="none" stroke="#17140f" stroke-width="2.5"/>' +
+      '<path d="M170 150 q16 39 0 78 M186 150 q16 39 0 78 M262 150 q16 39 0 78 M278 150 q16 39 0 78" fill="none" ' + K + '/>' +
+      '<path d="M136 84 H306 a18 33 0 0 1 0 66 H136 Z" fill="#cdb7ea" ' + K + '/>' +
+      '<ellipse cx="136" cy="117" rx="18" ry="33" fill="#e6dbf5" ' + K + '/>' +
+      '<path d="M136 96 a10 18 0 1 0 5 37 a6 12 0 1 0 -6 -23 a3 6 0 1 0 2 9" fill="none" stroke="#17140f" stroke-width="2.5"/>' +
+      '<path d="M196 84 q13 33 0 66 M210 84 q13 33 0 66 M256 84 q13 33 0 66 M270 84 q13 33 0 66" fill="none" ' + K + '/>' +
+      '</svg>',
+    ring: '<svg viewBox="0 0 400 300">' +
+      '<ellipse cx="268" cy="204" rx="66" ry="60" fill="#f3dc98" stroke="#17140f" stroke-width="3.5"/><ellipse cx="268" cy="204" rx="52" ry="46" fill="#fff" stroke="#17140f" stroke-width="3.5"/>' +
+      '<ellipse cx="166" cy="198" rx="80" ry="72" fill="#f3dc98" stroke="#17140f" stroke-width="3.5"/><ellipse cx="166" cy="198" rx="64" ry="56" fill="#fff" stroke="#17140f" stroke-width="3.5"/>' +
+      '<path d="M218 163 a66 60 0 0 1 16 -12 M222 244 a66 60 0 0 0 12 13" fill="none" stroke="#17140f" stroke-width="3.5"/>' +
+      '<path d="M146 126 l8 -18 h24 l8 18 z" fill="#f3dc98" stroke="#17140f" stroke-width="3.5"/>' +
+      '<path d="M120 74 L144 44 H188 L212 74 L166 126 Z" fill="#e6f3fb" stroke="#17140f" stroke-width="3.5"/>' +
+      '<path d="M120 74 H212 M144 44 L152 74 L166 44 L180 74 L188 44 M152 74 L166 126 L180 74" fill="none" stroke="#17140f" stroke-width="2.5"/>' +
+      star(250, 52, 24, '#9b7a2f') + star(84, 60, 16, '#9b7a2f') + star(286, 110, 12, '#9b7a2f') + star(60, 132, 10, '#9b7a2f') +
+      '</svg>'
+  };
+
+  var GIFTS = [
+    { id: 'bowl', title: 'Root Chakra Singing Bowl', sub: 'A singing bowl for the first chakra, the one that keeps you grounded.', accent: '#a3271f',
+      about: 'A singing bowl rings when you strike it with the mallet, and sings when you run the mallet slowly around the rim. The root chakra, Muladhara, is the first of the seven chakras. It sits at the base of the spine, its colour is red, and it is associated with feeling steady, safe and grounded.',
+      know: ['Rest the bowl on its cushion or on your flat, open palm.', 'Tap the side gently, or circle the rim with even pressure until it sings.', 'A good start or end to yoga or a few quiet minutes.'] },
+    { id: 'lamp', title: 'Turkish Lamp', sub: 'A mosaic glass lamp that fills a dark room with coloured light.', accent: '#1f4f8f',
+      about: 'Turkish mosaic lamps are made by hand: small pieces of coloured glass and beads are set one by one onto a glass globe. With the light on, the globe glows and throws patterns of colour across the walls and ceiling.',
+      know: ['Each lamp is handmade, so no two are exactly alike.', 'Looks its best in the evening with the other lights low.', 'Good on a bedside table, a desk or a reading corner.'] },
+    { id: 'bra', title: 'Underwear and Bra', sub: 'A new set, just for you.', accent: '#a8556b',
+      about: 'A new bra and matching underwear set.', know: ['The drawing shows the idea, not the exact style.'] },
+    { id: 'desk', title: 'Bed Lap Desk', sub: 'A small desk that goes wherever you are comfortable.', accent: '#8a5a2b',
+      about: 'A lap desk sits over your legs in bed or on the couch and gives you a flat, steady surface for a laptop, a book, a sketchpad or a cup of coffee.',
+      know: ['Keeps a laptop off the blankets, so it stays cool.', 'Works for reading, writing, drawing and homework.', 'Also the right size for breakfast in bed.'] },
+    { id: 'tooth', title: 'Tooth Gem Kit', sub: 'A little sparkle for your smile.', accent: '#7a3f9a',
+      about: 'Tooth gems are tiny crystals that sit on the front of a tooth. A kit comes with the gems, the adhesive, a small curing light and the applicators, so you can choose a gem, place it and change it later.',
+      know: ['Lots of gems in different shapes and colours to choose from.', 'They are not permanent; they come off when you want a change.', 'Follow the instructions in the kit step by step.'] },
+    { id: 'yoga', title: 'Yoga Mats', sub: 'New mats for stretching, practice and quiet time.', accent: '#1f7a78',
+      about: 'New yoga mats: a clean, cushioned, non-slip place to practise at home or to roll up and take to class.',
+      know: ['Good for yoga, stretching, and floor exercises.', 'Roll it up to carry or store.', 'Wipe it down with a damp cloth after use.'] },
+    { id: 'ring', title: 'A New Diamond Ring', sub: 'to wear beside your wedding ring', special: true }
+  ];
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  var stage = document.getElementById('stage'), bar = document.getElementById('bar');
+  GIFTS.forEach(function (g) {
+    var s = document.createElement('section'); s.id = g.id;
+    if (g.special) {
+      s.className = 'sheet ring';
+      s.innerHTML = '<div class="edge"></div><p class="eyebrow">For my wife · Christmas 2026</p><h1>' + esc(g.title) + '</h1><p class="sub">' + esc(g.sub) + '</p>' +
+        '<div class="art">' + ART[g.id] + '</div><div class="sign"><em>With all my love,</em><span></span></div>';
+    } else {
+      s.className = 'sheet'; s.style.setProperty('--accent', g.accent);
+      s.innerHTML = '<header><p class="eyebrow">Merry Christmas 2026 · A gift for you</p><h1>' + esc(g.title) + '</h1><p class="sub">' + esc(g.sub) + '</p></header>' +
+        '<div class="art">' + ART[g.id] + '</div>' +
+        '<div class="info"><div><h2>What it is</h2><p>' + esc(g.about) + '</p></div><div><h2>Good to know</h2><ul>' + g.know.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul></div></div>' +
+        '<footer><span>To</span><span>From</span><em>Merry Christmas</em></footer>';
+    }
+    stage.appendChild(s);
+    var b = document.createElement('button'); b.textContent = g.title; b.dataset.gift = g.id; b.onclick = function () { show(g.id); }; bar.appendChild(b);
+  });
+  bar.insertAdjacentHTML('beforeend', '<span class="sp"></span><button id="all">Show all</button><button onclick="window.print()">Print what is shown</button>');
+  function show(id) {
+    document.body.classList.add('one');
+    document.querySelectorAll('.sheet').forEach(function (s) { s.classList.toggle('current', s.id === id); });
+    bar.querySelectorAll('button[data-gift]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.gift === id); });
+    document.getElementById('all').setAttribute('aria-pressed', false);
+  }
+  document.getElementById('all').onclick = function () {
+    document.body.classList.remove('one');
+    bar.querySelectorAll('button[data-gift]').forEach(function (b) { b.setAttribute('aria-pressed', false); });
+    this.setAttribute('aria-pressed', true);
+  };
+  var q = new URLSearchParams(location.search);
+  if (q.get('all')) document.getElementById('all').onclick(); else show(q.get('gift') || GIFTS[0].id);
+</script>
+</body>
+</html>

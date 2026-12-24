@@ -8,3 +8,7 @@ Printable Christmas gift tags, public on GitHub. Static HTML with inline SVG dra
 - Drawings sit in a 100 x 100 box inside `art(P)`; `P` is the look's palette. Tag frames are in `LOOKS`.
 - Keep it easy to print: vector only, light fills, white paper, no photos.
 - The repo is public: do not add photos from the web or anything personal.
+
+## Ring certificate and drawn flyers (added 2026-12-24)
+- `ring-certificate/` and `gift-flyers/` are copies of the drawn pages from `~/projects/gift-certificates`. That folder stays the working copy; after changing a page there, copy the HTML and PDF here and commit.
+- The photo flyers (`index.html`, `photos/`, `Christmas-gift-flyers.pdf`, `-PRINT.pdf`) stay out of this repo: the photos came from shop websites.
